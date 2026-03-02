@@ -1,0 +1,413 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "customer-onboarding-start",
+        "options": {}
+      },
+      "id": "37703ea3-a8ed-4f05-bb97-dc353311440f",
+      "name": "New Customer Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        1056,
+        928
+      ],
+      "webhookId": "customer-onboarding-start",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "resource": "contact",
+        "operation": "create"
+      },
+      "id": "b0884a2d-7a79-466a-ab6f-59d36837ed81",
+      "name": "Create HubSpot Contact",
+      "type": "n8n-nodes-base.hubspot",
+      "position": [
+        1536,
+        880
+      ],
+      "typeVersion": 1,
+      "credentials": {}
+    },
+    {
+      "parameters": {
+        "operation": "send"
+      },
+      "id": "3251b814-a373-44e5-833f-f801bea6af57",
+      "name": "Send Team Notification",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        1808,
+        800
+      ],
+      "webhookId": "e319793b-83b0-4b4e-8cf5-af921cc0e9ec",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "subject": "Welcome to [Company Name] - Your Journey Starts Here! 🎉",
+        "options": {}
+      },
+      "id": "d897da64-acd7-4a01-9906-8812f883ff5a",
+      "name": "Send Welcome Email",
+      "type": "n8n-nodes-base.emailSend",
+      "position": [
+        1808,
+        1008
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "id": "325c5909-063b-4dc8-ae2d-186952e09b5d",
+      "name": "Wait 2 Hours",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        2112,
+        912
+      ],
+      "webhookId": "ed102052-76a3-4302-a179-f8e09d0f7aed",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "⏰ **TIMING STRATEGY: The 2-Hour Rule**\n\n**Why Wait 2 Hours?**\n- Gives customer time to read welcome email\n- Avoids overwhelming with immediate follow-up\n- Optimal engagement window research\n- Builds anticipation for next communication\n\n**Timing Psychology:**\n- **0-30 minutes:** Customer still processing signup\n- **30-120 minutes:** Perfect engagement window\n- **2-4 hours:** Ideal for document delivery\n- **24+ hours:** Risk of losing momentum\n\n**Best Practices:**\n- Test different wait times (1hr, 2hr, 4hr)\n- Consider time zones for global customers\n- Account for business hours\n- Monitor open/click rates by timing\n\n**Advanced Timing:**\n- **Weekday signups:** 2-hour delay\n- **Weekend signups:** Monday morning\n- **Holiday signups:** Next business day\n- **International:** Local business hours\n\n**Pro Tip:** Use conditional logic to adjust timing based on signup source or package type",
+        "height": 450,
+        "width": 380
+      },
+      "id": "cf3357c5-2965-4ea2-9a3e-1cd0984da31d",
+      "name": "⏱️ Timing Optimization Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2048,
+        640
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "subject": "Your Onboarding Documents Are Ready! 📋",
+        "options": {}
+      },
+      "id": "aabccc2b-84fd-4d6b-bb5b-b6b09920fc63",
+      "name": "Send Onboarding Documents",
+      "type": "n8n-nodes-base.emailSend",
+      "position": [
+        2416,
+        912
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "unit": "days"
+      },
+      "id": "51b18819-b308-4b57-8248-2776b0c93dde",
+      "name": "Wait 1 Day",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        2720,
+        912
+      ],
+      "webhookId": "c37979cb-b222-4f35-a0f9-b7dff99ccea8",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "resource": "contact",
+        "operation": "update"
+      },
+      "id": "73a825f7-723c-43d3-8366-04a2fb4d21b6",
+      "name": "Update CRM Status",
+      "type": "n8n-nodes-base.hubspot",
+      "position": [
+        3008,
+        800
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "subject": "How's your first day going? 🌟",
+        "options": {
+          "replyTo": "user@example.com"
+        }
+      },
+      "id": "becff115-7a2d-4e0b-987a-930063b75e9d",
+      "name": "Send Personal Check-in",
+      "type": "n8n-nodes-base.emailSend",
+      "position": [
+        3008,
+        1008
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "amount": 2,
+        "unit": "days"
+      },
+      "id": "f8c6b848-65ff-4fd3-a505-9a9341e46a01",
+      "name": "Wait 2 More Days",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        3312,
+        912
+      ],
+      "webhookId": "4d254f31-2974-4d7b-8669-0f1df857209a",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "subject": "Your Week 1 Success Guide + Exclusive Training 🎯",
+        "options": {}
+      },
+      "id": "412cd830-fd51-4fea-a5ed-8df244bcb833",
+      "name": "Send Week 1 Success Guide",
+      "type": "n8n-nodes-base.emailSend",
+      "position": [
+        3872,
+        880
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "resource": "contact",
+        "operation": "update"
+      },
+      "id": "82f636c2-678c-4725-83c0-bf56f87ac961",
+      "name": "Mark Week 1 Complete",
+      "type": "n8n-nodes-base.hubspot",
+      "position": [
+        4096,
+        640
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "operation": "send"
+      },
+      "id": "20bc62f4-b62f-4150-aa63-7b19975fb3b4",
+      "name": "Notify Team of Completion",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        4160,
+        1088
+      ],
+      "webhookId": "00e4a472-30f4-4f63-a96e-8c3deb69c704",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 1,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c1f5e1a0-8c2e-4d1f-9b3a-7e6d5c4b3a21",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              },
+              "leftValue": "={{ $json.email }}",
+              "rightValue": ""
+            },
+            {
+              "id": "d2g6f2b1-9d3f-5e2g-ac4b-8f7e6d5c4b32",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              },
+              "leftValue": "={{ $json.customerName }}",
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7b75ba51-9ea8-450f-b88f-def30185a1cb",
+      "name": "Validate Required Fields",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1296,
+        928
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "operation": "send"
+      },
+      "id": "53eb8ff6-22b2-44ac-a2ef-21c46ae403ce",
+      "name": "Send Validation Error Alert",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        1376,
+        1248
+      ],
+      "webhookId": "70027811-eb7c-4092-a728-e161bca136b5",
+      "typeVersion": 1
+    }
+  ],
+  "connections": {
+    "New Customer Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate Required Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create HubSpot Contact": {
+      "main": [
+        [
+          {
+            "node": "Send Team Notification",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Welcome Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Welcome Email": {
+      "main": [
+        [
+          {
+            "node": "Wait 2 Hours",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 2 Hours": {
+      "main": [
+        [
+          {
+            "node": "Send Onboarding Documents",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Onboarding Documents": {
+      "main": [
+        [
+          {
+            "node": "Wait 1 Day",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 1 Day": {
+      "main": [
+        [
+          {
+            "node": "Update CRM Status",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Personal Check-in",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Personal Check-in": {
+      "main": [
+        [
+          {
+            "node": "Wait 2 More Days",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 2 More Days": {
+      "main": [
+        [
+          {
+            "node": "Send Week 1 Success Guide",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Week 1 Success Guide": {
+      "main": [
+        [
+          {
+            "node": "Mark Week 1 Complete",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Notify Team of Completion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Required Fields": {
+      "main": [
+        [
+          {
+            "node": "Create HubSpot Contact",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Validation Error Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {
+    "New Customer Webhook": [
+      {
+        "email": "sarah.johnson@email.com",
+        "phone": "+1-555-123-4567",
+        "source": "website",
+        "package": "Premium",
+        "signupDate": "2024-07-04",
+        "customerName": "Sarah Johnson"
+      }
+    ]
+  },
+  "meta": {
+    "instanceId": "e7a98cc7776bb94061d8cd0976163fddac85957de0c4fa36c662a6348c03b833"
+  }
+}
